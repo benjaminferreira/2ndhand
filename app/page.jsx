@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function Home() {
 	return (
 		<main>
-			<h2>Welcome!</h2>
+			<h1 className="text-big">Welcome!</h1>
 			<p>
 				Please click below to view stores you have saved, as well as add new stores! Check below for updates -
 				we are working on improving the app!
@@ -17,7 +17,7 @@ export default function Home() {
 					<button className="btn-primary">My Stores</button>
 				</Link>
 			</div>
-			<h2>Favorite Stores</h2>
+			<h2 className="content-heading">Favorite Stores</h2>
 			<div className="cardback">
 				<div className="flex justify-center my-8">
 					<Link
@@ -47,7 +47,7 @@ export default function Home() {
 				</div>
 			</div>
 
-			<h2>Updates</h2>
+			<h2 className="content-heading">Updates</h2>
 			<div className="cardback">
 				<div className="card no-header">
 					<h3>New feature...</h3>

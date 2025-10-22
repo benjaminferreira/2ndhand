@@ -16,8 +16,7 @@ body {
 	@apply text-text1 bg-bkg3;
 }
 
-h1,
-h2 {
+.text-big {
 	@apply font-bold text-lg;
 }
 
@@ -25,8 +24,8 @@ main {
 	@apply max-w-5xl my-12 mx-auto px-8 relative;
 }
 
-main > h2 {
-	@apply my-3 text-base;
+.content-heading {
+	@apply my-3 font-bold text-base;
 }
 
 p > a {
@@ -35,20 +34,54 @@ p > a {
 
 /* Nav Styles */
 .nav-wrapper {
-	@apply flex
-		justify-center
+	@apply grid
+		grid-cols-1
+		grid-rows-[auto_auto]
 		items-center
 		bg-accent1
-		pt-10
+		/* pt-2 */
 		sticky
 		top-0
-		z-50;
+		z-50
+		h-24
+		/* Larger screens: */
+		md:grid-cols-[1fr_auto_1fr]
+		md:grid-rows-none
+		/* md:pt-10 */
+		md:gap-0;
 }
 
 nav {
-	@apply flex 
-		items-center 
-		gap-5;
+	@apply justify-self-center
+		self-end
+		grid
+		grid-cols-3 
+		gap-3
+		row-start-2
+		max-w-[354px]
+		/* Larger screens: */
+		md:row-start-auto
+		md:max-w-none
+		md:gap-5;
+}
+
+.nav-left {
+	@apply justify-self-center
+		self-end
+		px-4
+		/* Larger screens: */
+		md:justify-self-start
+		md:row-start-1
+		md:self-center;
+}
+
+.nav-right {
+	@apply justify-self-end
+		px-4
+		pb-4
+		hidden
+		/* Larger screens: */
+		md:block;
 }
 
 .top-nav {
@@ -62,16 +95,34 @@ nav {
 	@apply pt-[3px];
 }
 
+/* TODO - remove after debugging */
+body::after {
+	content: "";
+	position: fixed;
+	top: 0;
+	left: 50%;
+	width: 2px;
+	height: 100vh;
+	background: red;
+	z-index: 9999;
+	pointer-events: none;
+}
+
 nav a {
-	@apply text-accent2 
-		font-semibold 
-		px-3 
+	@apply text-accent2
+		font-semibold
+		text-sm
+		px-2
 		pt-1
 		cursor-pointer
 		pb-2
 		text-center
-		w-[104px]
-		box-content;
+		box-content
+		whitespace-nowrap
+		min-w-[94px]
+		/* Larger screens: */
+		md:px-3
+		md:text-base;
 }
 
 nav a:is(:hover, :focus-visible),
@@ -86,22 +137,27 @@ nav a.active {
 }
 
 .nav-logo {
-	@apply absolute
-		left-0
-		ml-4
-		mb-4
-		px-2
-		py-1
-		font-bold
-		text-xl
-		rounded-md
-		flex
-		items-center
-		gap-2
-		cursor-pointer
-		bg-accent2
-		text-accent1
-		shadow-sm;
+	@apply px-1.5
+		py-0.5
+		font-bold 
+		text-lg 
+		rounded-md 
+		flex 
+		items-center 
+		cursor-pointer 
+		bg-accent2 
+		text-accent1 
+		shadow-sm
+		/* Larger screens: */
+		md:mt-[30px]
+		md:px-2
+		md:py-1
+		md:text-xl;
+}
+
+nav a svg {
+	width: 22px !important;
+	height: 22px !important;
 }
 
 /* Button Styles */
