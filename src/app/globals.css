@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Plain page colors until the design tokens land */
+body {
+	background-color: #fff9ea;
+	color: #3e2a4a;
+}
