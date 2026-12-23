@@ -4,3 +4,6 @@ package-lock.json
 next-env.d.ts
 .vscode
 AGENTS.md
+test-results
+playwright-report
+blob-report
