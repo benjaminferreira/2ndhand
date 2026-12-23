@@ -7,7 +7,9 @@
 		"build": "next build",
 		"start": "next start",
 		"lint": "eslint",
-		"typecheck": "next typegen && tsc --noEmit"
+		"typecheck": "next typegen && tsc --noEmit",
+		"format": "prettier --write .",
+		"format:check": "prettier --check ."
 	},
 	"dependencies": {
 		"next": "16.5.3",
@@ -22,6 +24,8 @@
 		"babel-plugin-react-compiler": "1.0.0",
 		"eslint": "9.39.5",
 		"eslint-config-next": "16.5.3",
+		"prettier": "3.10.3",
+		"prettier-plugin-tailwindcss": "0.8.1",
 		"tailwindcss": "4.3.5",
 		"typescript": "5.9.3"
 	}
