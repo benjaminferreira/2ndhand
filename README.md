@@ -10,13 +10,15 @@ Next 16 (App Router, Cache Components), React 19 with the React Compiler, TypeSc
 
 ## Run it
 
-Needs Node 22.
+Needs Node 22. The first Playwright run needs its browser: `npx playwright install chromium`.
 
 ```
 npm install
 npm run dev          # http://localhost:3000
 npm run lint
 npm run typecheck
+npm test             # Vitest unit and component tests
+npm run test:e2e     # Playwright, on a phone and a desktop viewport, with axe
 npm run build
 npm run format       # Prettier, tabs
 ```
