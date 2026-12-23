@@ -26,7 +26,9 @@ async function getStore(id) {
 }
 
 export default async function StoreDetails({ params }) {
-	const store = await getStore(params.id);
+	// Next 16: params is a Promise and must be awaited before reading properties
+	const { id } = await params;
+	const store = await getStore(id);
 
 	return (
 		<main>
