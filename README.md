@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 2ndhand
 
-## Getting Started
+A thrift store tracker for a regular thrifter and her friends. It keeps track of what each of her stores is good for, whether it's open, and the facts that are easy to forget, like changing rooms or which stores take cards. Store records are shared, so friends keep them current together.
 
-First, run the development server:
+This repo held a small JavaScript prototype first. It's being rebuilt as a TypeScript app, and the prototype stays in the git history.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Stack
+
+Next 16 (App Router, Cache Components), React 19 with the React Compiler, TypeScript strict and Tailwind 4. Supabase with row-level security comes later in the rebuild.
+
+## Run it
+
+Needs Node 22.
+
+```
+npm install
+npm run dev          # http://localhost:3000
+npm run lint
+npm run typecheck
+npm run build
+npm run format       # Prettier, tabs
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How this was built
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ben Ferreira designed the product and the look, made the product decisions, and reviewed and merged every pull request. An AI coding agent (Kiro) wrote most of the code in those pull requests under his direction, following the rules in [`docs/agent-rules.md`](docs/agent-rules.md). Each commit the agent made carries an `Assisted-by` trailer, and the pull request history is the detailed record of how the app came together.
