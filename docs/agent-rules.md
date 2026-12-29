@@ -230,7 +230,7 @@ The look for the first build is settled. `<planning>/PRODUCT.md` ("Look for the 
 
 - One fact per line, said once. Don't put instructions on screens. Teach things with a one-time hint, or let the tap sheet explain them.
 - Ratings follow `PRODUCT.md`: Skip it, It's fine and Love it as three equal buttons on one row, most positive on the right (decided Dec 23).
-- Don't show internal words like "Filled" or "Mixed reviews" as labels. The tap sheet can explain why a room is empty.
+- Say "Loved" on screen for a room most people love, never "Filled", which stays a word for the code. The other room states are "Mixed", "Low-rated" and "Not rated yet" (decided Dec 29).
 
 Ben's final wording for the mock app is Part A of `<planning>/copy-review.md` (Dec 29), and it wins over this table. Rewrites to start from:
 
