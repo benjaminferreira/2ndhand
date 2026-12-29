@@ -10,7 +10,7 @@ test("the home page loads cleanly and passes axe", async ({ page }) => {
 
 	await page.goto("/");
 
-	await expect(page.getByRole("heading", { level: 1, name: "2ndhand" })).toBeVisible();
+	await expect(page.getByRole("heading", { level: 1, name: "My stores" })).toBeVisible();
 
 	const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 	expect(overflow).toBeLessThanOrEqual(0);
@@ -19,4 +19,17 @@ test("the home page loads cleanly and passes axe", async ({ page }) => {
 	expect(results.violations).toEqual([]);
 
 	expect(errors).toEqual([]);
+});
+
+test("the home page uses the app fonts and draws the wave divider", async ({ page }) => {
+	await page.goto("/");
+
+	const heading = page.getByRole("heading", { level: 1, name: "My stores" });
+	await expect(heading).toHaveCSS("font-family", /Fredoka/);
+	await expect(page.getByText("No stores yet.")).toHaveCSS("font-family", /Figtree/);
+
+	const wave = page.locator(".wave");
+	await expect(wave).toHaveAttribute("aria-hidden", "true");
+	await expect(wave).toHaveCSS("mask-image", /wave/);
+	expect(await wave.evaluate((el) => el.getBoundingClientRect().height)).toBe(14);
 });
