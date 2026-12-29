@@ -1,7 +1,97 @@
 @import "tailwindcss";
 
-/* Plain page colors until the design tokens land */
-body {
-	background-color: #fff9ea;
-	color: #3e2a4a;
+/* Design tokens for the first build: the Sage 1. Forest theme, Soft frame outlines and the
+   Violet and aqua department colors, from look-compare.html in the planning folder */
+@theme {
+	--color-ink: oklch(0.28 0.04 170);
+	--color-ink-soft: oklch(0.44 0.035 170);
+	--color-screen: oklch(0.92 0.03 145);
+	--color-surface: oklch(0.995 0.004 140);
+	--color-surface-2: oklch(0.95 0.015 145);
+
+	/* One main color for the main button and every selected state */
+	--color-primary: oklch(0.53 0.07 165);
+	--color-on-primary: oklch(0.99 0.004 145);
+	--color-secondary: oklch(0.82 0.05 150);
+	--color-soft: oklch(0.91 0.03 150);
+	--color-open: oklch(0.87 0.05 150);
+	--color-skip: color-mix(in oklab, var(--color-ink) 22%, var(--color-surface));
+	--color-room-off: color-mix(in oklab, var(--color-ink) 9%, var(--color-surface));
+	--color-rule: color-mix(in oklab, var(--color-ink) 12%, transparent);
+
+	--color-dept-clothes: oklch(0.68 0.18 0);
+	--color-dept-kids: oklch(0.86 0.16 95);
+	--color-dept-home: oklch(0.75 0.16 55);
+	--color-dept-books: oklch(0.62 0.16 295);
+	--color-dept-furniture: oklch(0.74 0.12 190);
+
+	--radius-card: 26px;
+	--radius-small: 20px;
+
+	--border-strong: 3px;
+	--border-control: 2px;
+	--border-hair: 1.5px;
+	--lip: 4px;
+
+	/* A tight lift under the department dots, so they read as stickers */
+	--shadow-dot: 0 1px 1px color-mix(in oklab, var(--color-ink) 22%, transparent);
+
+	--ease-press: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* next/font sets these variables on <html> */
+@theme inline {
+	--font-head: var(--font-fredoka), sans-serif;
+	--font-body: var(--font-figtree), sans-serif;
+}
+
+@layer base {
+	html {
+		background-color: var(--color-screen);
+		color: var(--color-ink);
+		font-family: var(--font-body);
+		font-weight: 500;
+	}
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: var(--font-head);
+		font-weight: 600;
+	}
+	/* Browsers don't pass the page font to form controls */
+	button,
+	input,
+	select,
+	textarea {
+		font: inherit;
+	}
+	:focus-visible {
+		outline: 3px dashed var(--color-ink);
+		outline-offset: 2px;
+	}
+}
+
+/* The squiggle divider. One continuous wave, so there are no tile joins to show when zoomed */
+@utility wave {
+	height: 14px;
+	background-color: var(--color-ink);
+	mask: url("../assets/wave.svg") left center / 2400px 14px repeat-x;
+}
+
+/* A thick button with an ink lip under it. Pressing it sinks it onto the lip, the app's only motion */
+@utility lip {
+	border: var(--border-strong) solid var(--color-ink);
+	box-shadow: 0 var(--lip) 0 0 var(--color-ink);
+	margin-bottom: var(--lip);
+	transition:
+		transform 0.1s var(--ease-press),
+		box-shadow 0.1s var(--ease-press);
+	&:active {
+		transform: translateY(calc(var(--lip) - 1px));
+		box-shadow: 0 1px 0 0 var(--color-ink);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
 }
