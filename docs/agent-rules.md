@@ -178,7 +178,7 @@ A PR is ready for Ben only when all of these hold:
 - axe reports 0 violations on every screen the PR touches.
 - A keyboard-only pass works: Tab order makes sense, the focus ring is visible, sheets trap focus and Escape closes them.
 - Touch targets are at least 44 by 44px on the phone layout.
-- The screens work with `prefers-reduced-motion: reduce` (no wiggle).
+- The screens work with `prefers-reduced-motion: reduce` (the lip sinks with no transition).
 - The browser console shows no hydration warnings or errors.
 - Every new data view has empty, loading and error states, even if they're simple.
 - Screenshots at 375px and 1280px are saved and listed in the PR.
@@ -197,54 +197,42 @@ The dials are DESIGN_VARIANCE 4, MOTION_INTENSITY 2 and VISUAL_DENSITY 5. A few 
 
 - The hero and landing page rules don't apply, because this is an app with no marketing pages.
 - Dark mode is out of v1, so the mandatory dark mode rule is skipped.
-- The palette includes plum and lilac on purpose. That isn't the banned AI-purple glow, so keep it, and never add purple gradients or glows.
+- The department colors include violet on purpose. That isn't the banned AI-purple glow, so keep it, and never add purple gradients or glows.
 
 Reference phones on the planning page:
 
 - **Store card and store map glyph:** the My stores phone in the store map section, under "What are you looking for?". Ignore its chip row, because the option B grid replaced it.
 - **Category picker grid:** the "Option B, decided" phone in the picker section.
 
-Keep these from the current look, which Ben likes. This is a polish pass, not a redesign:
+The look for the first build is settled. `<planning>/PRODUCT.md` ("Look for the first build") is the record, and `<planning>/look-compare.html` and `pins-compare.html` show it working. The tokens live in `src/app/globals.css`:
 
-- The Bubble theme with the Sky palette, from `planning/themes.css` lines 25 to 67: plum ink `#3E2A4A`, soft ink `#5E4A6B`, page `#FFF9EA`, sky `#BFE3F5`, a pink primary and a lemon secondary.
-- The 26px card radius, pill chips and the 4px button lip that sinks on press.
-- A wiggle on tap as the only motion, turned off under reduced motion.
-- Shapes made from CSS geometry (`corner-shape` with a plain rounded fallback, `clip-path`, masks). No SVG wobble filters.
+- **Theme:** Sage 1. Forest. A sage screen, forest green ink, white cards, and one mid-tone forest green for the main button and every selected state.
+- **Department colors:** Violet and aqua. Clothes hot pink, Kids sunshine, Home tangerine, Books violet, Furniture aqua.
+- **Fonts:** Fredoka for headings and buttons, Figtree for body text, loaded with `next/font/google`. Ben compared other pairings on `<planning>/font-compare.html` and kept these (Dec 23).
+- **Shapes:** the 26px card radius, pill buttons, and shapes made from CSS geometry (`corner-shape` with a plain rounded fallback, `clip-path`, masks). No SVG wobble filters.
+- **Motion:** buttons with a lip sink onto it when pressed, and nothing else moves on tap. No wiggle.
+- **Department dots:** 18px, flat color with a tight 1px lift, no border or shine.
+- **Pinned category buttons:** chunky buttons with the lip and no icons, the check on the top-right corner.
 
-The first design PR changes these:
+**Outlines** follow the Soft frame recipe. Use the tokens (`--border-strong`, `--border-control`, `--border-hair`, `--lip`), so nothing hardcodes a width:
 
-**Button font bug.** On the planning page, `<button>` elements render in Arial, because browsers don't pass the page font to form controls. Add `button, input, select, textarea { font: inherit; }` to the base styles.
-
-**Fonts.** Fredoka is the default "friendly rounded" font and reads as generic, while Figtree is fine for body text. Render one store card and the store page header in each of these pairings, side by side, on a comparison page in the planning folder:
-
-1. Bricolage Grotesque for headings and Figtree for body text (Ben's first choice to try)
-2. Gabarito for headings and Onest for body text
-3. Fredoka only for the 2ndhand wordmark, with Bricolage Grotesque for headings and Figtree for body text
-
-Save the comparison to `pr-shots`, ask Ben to pick one (he may show the main user first), and load the chosen pair with `next/font/google`. Don't build more screens until he picks.
-
-**Outline tiers.** The planning page has 597 elements with 2px borders, 116 with 3px and 8 with 1px, so everything looks equally heavy. Use these tiers:
-
-| Element                     | Outline                                                |
-| --------------------------- | ------------------------------------------------------ |
-| Primary button              | 3px plum, plus the 4px lip                             |
-| Secondary button            | 1.5px plum, no lip                                     |
-| Card and sheet              | 1.5px plum at about 60% opacity                        |
-| Chip, not selected          | No border, tinted fill                                 |
-| Chip, selected              | 1.5px plum with the selected fill and a check          |
-| Love it, It's fine, Skip it | No border. The selected option is filled               |
-| Store map rooms             | No outline, fill only. The map's outer edge may be 1px |
-| Dividers                    | 1px plum at about 15% opacity, or the wave divider     |
-
-Put these widths and opacities in tokens (for example `--border-strong`, `--border-card`, `--border-hair`) so nothing hardcodes a width.
+| Element                     | Outline                                                  |
+| --------------------------- | -------------------------------------------------------- |
+| Main button                 | 3px ink, plus the 4px ink lip                            |
+| Secondary button            | 2px ink, no lip, mid-sage fill                           |
+| Card and sheet              | No outline. White on the tinted screen                   |
+| Pinned category button      | 2.5px ink with the lip, tinted with its department       |
+| Love it, It's fine, Skip it | 2px ink. The selected option is filled                   |
+| Store map rooms             | No outline, fill only, split by thin gaps                |
+| Dividers                    | The wave divider, or 1.5px ink at about 12% inside cards |
 
 **Copy.** There's too much text. The store page phone has 374 words with the sample data, and most other screens have 40 to 150. Aim for under 200 words on the store page with the same data. Rules:
 
 - One fact per line, said once. Don't put instructions on screens. Teach things with a one-time hint, or let the tap sheet explain them.
-- Don't repeat the three rating buttons on every category row. Show a small three-part count bar on each row, and open the Love it, It's fine and Skip it control when she taps a row or a single "Rate" button.
+- Ratings follow `PRODUCT.md`: Skip it, It's fine and Love it as three equal buttons on one row, most positive on the right (decided Dec 23).
 - Don't show internal words like "Filled" or "Mixed reviews" as labels. The tap sheet can explain why a room is empty.
 
-Rewrites to start from:
+Ben's final wording for the mock app is Part A of `<planning>/copy-review.md` (Dec 29), and it wins over this table. Rewrites to start from:
 
 | Now                                                                          | Instead                                                           |
 | ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -260,7 +248,7 @@ Copy is plain, specific and in sentence case. No puns, filler slogans or "Oops".
 Never use any of these:
 
 - Emoji, anywhere, including UI, copy, docs and commit messages.
-- Gradients, glass, glows, soft generic drop shadows, or offset edges and side stripes on cards.
+- Gradients, glass, glows, soft generic drop shadows, or offset edges and side stripes on cards. Two small exceptions are Ben's picks: the 1px lift under department dots, and the striped five-color swatch in the store map key.
 - Bounce or elastic easing, fade-in on scroll, or motion that isn't a response to a tap.
 - Pure black or pure white, or grey text on colored fills.
 - Color as the only signal. Say status in words, and name friends and categories in text.
