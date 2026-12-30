@@ -77,3 +77,16 @@ export function describeNextOpening(status: Extract<OpenStatus, { state: "closed
 	if (status.daysAhead === 7) return `Opens next ${name} ${time}`;
 	return `Opens ${name} ${time}`;
 }
+
+/**
+ * The line under a store's name about its hours: time left while open, the next opening while
+ * closed.
+ *
+ * @example
+ * 	describeTimeLeft({ state: "open", closesAt: 1080, minutesLeft: 90 }); // "Closes in 1 hr 30 min."
+ */
+export function describeTimeLeft(status: OpenStatus): string {
+	if (status.state === "open") return `Closes in ${formatDuration(status.minutesLeft)}.`;
+	if (status.state === "closed") return `${describeNextOpening(status)}.`;
+	return "Hours not known yet.";
+}
