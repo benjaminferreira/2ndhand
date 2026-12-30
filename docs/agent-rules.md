@@ -234,14 +234,14 @@ The look for the first build is settled. `<planning>/PRODUCT.md` ("Look for the 
 
 Ben's final wording for the mock app is Part A of `<planning>/copy-review.md` (Dec 29), and it wins over this table. Rewrites to start from:
 
-| Now                                                                          | Instead                                                           |
-| ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| "Closest first. Tap a store map, or the row of icons, to see what it means." | Remove it. Use a one-time hint on first run                       |
-| "Until 7 PM" plus "Closes in 2 hr 30 min."                                   | "Open till 7, 2 hr 30 min left"                                   |
-| "Today 10 AM to 6 PM. Hours checked by Maya 3 weeks ago."                    | "10 AM to 6 PM today, checked 3 weeks ago"                        |
-| "No ratings yet." repeated on every new card                                 | Show it once on the card's map tap sheet, and keep the card quiet |
-| "Stores are sorted by how far they are from here. Only you see it."          | "Used to sort stores by distance. Only you see it."               |
-| "Asks your phone once, then saves it as home"                                | Remove it                                                         |
+| Now                                                                          | Instead                                                                       |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| "Closest first. Tap a store map, or the row of icons, to see what it means." | Remove it. Use a one-time hint on first run                                   |
+| "Until 7 PM" plus "Closes in 2 hr 30 min."                                   | "Open till 7, 2 hr 30 min left"                                               |
+| "Today 10 AM to 6 PM. Hours checked by Maya 3 weeks ago."                    | "10 AM to 6 PM today, checked 3 weeks ago"                                    |
+| "No ratings yet." repeated on every new card                                 | Keep it on a new store's card, once, in place of the words line (Ben, Dec 30) |
+| "Stores are sorted by how far they are from here. Only you see it."          | "Used to sort stores by distance. Only you see it."                           |
+| "Asks your phone once, then saves it as home"                                | Remove it                                                                     |
 
 Copy is plain, specific and in sentence case. No puns, filler slogans or "Oops". An error says what happened and how to fix it. An action keeps the same name across a flow.
 
