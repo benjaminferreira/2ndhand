@@ -1,5 +1,6 @@
 import { CATEGORIES, type CategoryName } from "@/content/categories";
 import { DEPARTMENTS, type DepartmentId } from "@/content/departments";
+import { FACT_WORDS, PRICE_WORDS, SLOTS, type StoreFacts } from "@/content/slots";
 import { totalRatings } from "@/lib/ratings/counts";
 import type { Room, StoreRatings } from "@/lib/storeMap/fill";
 
@@ -46,4 +47,19 @@ export function describeStoreMap(storeName: string, rooms: readonly Room[]): str
 	const loved = DEPARTMENTS.filter((d) => rooms.some((room) => room.department === d.id && room.state === "loved"));
 	const summary = loved.length > 0 ? `Loved: ${loved.map((d) => d.name).join(", ")}.` : "Nothing loved yet.";
 	return `Store map for ${storeName}. ${summary}`;
+}
+
+/**
+ * What a screen reader hears for a store's basics row, all four in card order.
+ *
+ * @example
+ * 	describeBasics("Savers", { rooms: "yes", cards: "yes", price: 2, restroom: "unknown" });
+ * 	// "Store basics for Savers: changing rooms yes, takes cards yes, price medium, restrooms not known yet."
+ */
+export function describeBasics(storeName: string, facts: StoreFacts): string {
+	const parts = SLOTS.map((slot) => {
+		const word = slot.key === "price" ? PRICE_WORDS[facts.price] : FACT_WORDS[facts[slot.key]];
+		return `${slot.name.toLowerCase()} ${word}`;
+	});
+	return `Store basics for ${storeName}: ${parts.join(", ")}.`;
 }
