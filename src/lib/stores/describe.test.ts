@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { storeMap } from "@/lib/storeMap/fill";
-import { cardLines, describeStoreMap } from "./describe";
-import { cornerCloset, mapleStreet, sampleStores, savers, thirdShelf } from "./stores.fixtures";
+import { cardLines, describeBasics, describeStoreMap } from "./describe";
+import { cornerCloset, giveBackBarn, mapleStreet, sampleStores, savers, thirdShelf } from "./stores.fixtures";
 
 describe("cardLines", () => {
 	test("one line per pick with the Love it count out of everyone who rated", () => {
@@ -58,6 +58,26 @@ describe("describeStoreMap", () => {
 		// Third Shelf's Kids room is mixed when only Toys is picked
 		expect(describeStoreMap("Third Shelf", storeMap(thirdShelf.ratings, ["Toys"]))).toBe(
 			"Store map for Third Shelf. Loved: Books and media, Furniture and big items.",
+		);
+	});
+});
+
+describe("describeBasics", () => {
+	test("says all four basics in card order", () => {
+		expect(describeBasics("Savers", savers.facts)).toBe(
+			"Store basics for Savers: changing rooms yes, takes cards yes, price medium, restrooms yes.",
+		);
+	});
+
+	test("says not known yet for unknown answers and an unknown price", () => {
+		expect(describeBasics("Corner Closet", cornerCloset.facts)).toBe(
+			"Store basics for Corner Closet: changing rooms not known yet, takes cards yes, price not known yet, restrooms not known yet.",
+		);
+	});
+
+	test("says no for a no", () => {
+		expect(describeBasics("The Give Back Barn", giveBackBarn.facts)).toBe(
+			"Store basics for The Give Back Barn: changing rooms no, takes cards yes, price low, restrooms no.",
 		);
 	});
 });

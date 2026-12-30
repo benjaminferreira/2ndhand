@@ -1,4 +1,5 @@
 import type { RatingCounts } from "@/lib/ratings/counts";
+import type { StoreFacts } from "@/content/slots";
 import type { StoreRatings } from "@/lib/storeMap/fill";
 
 /** Test-only store, with what the store map and My stores order need */
@@ -7,6 +8,7 @@ interface SampleStore {
 	open: boolean;
 	minutesAway: number;
 	ratings: StoreRatings;
+	facts: StoreFacts;
 }
 
 /** Test-only rating counts: Love it, It's fine, Skip it */
@@ -20,6 +22,7 @@ export const thirdShelf: SampleStore = {
 	name: "Third Shelf",
 	open: true,
 	minutesAway: 8,
+	facts: { rooms: "yes", cards: "yes", price: 1, restroom: "unknown" },
 	ratings: {
 		"Baby clothes": r(6, 1, 1),
 		"Kids clothes": r(4, 1, 1),
@@ -31,12 +34,19 @@ export const thirdShelf: SampleStore = {
 	},
 };
 
-export const cornerCloset: SampleStore = { name: "Corner Closet", open: true, minutesAway: 6, ratings: {} };
+export const cornerCloset: SampleStore = {
+	name: "Corner Closet",
+	open: true,
+	minutesAway: 6,
+	facts: { rooms: "unknown", cards: "yes", price: 0, restroom: "unknown" },
+	ratings: {},
+};
 
 export const savers: SampleStore = {
 	name: "Savers",
 	open: true,
 	minutesAway: 14,
+	facts: { rooms: "yes", cards: "yes", price: 2, restroom: "yes" },
 	ratings: {
 		"Baby clothes": r(9, 2, 1),
 		"Kids clothes": r(8, 2, 1),
@@ -54,6 +64,7 @@ export const giveBackBarn: SampleStore = {
 	name: "The Give Back Barn",
 	open: true,
 	minutesAway: 21,
+	facts: { rooms: "no", cards: "yes", price: 1, restroom: "no" },
 	ratings: {
 		Furniture: r(7, 1, 0),
 		"Home decor": r(5, 1, 0),
@@ -67,6 +78,7 @@ export const mapleStreet: SampleStore = {
 	name: "Maple Street Thrift",
 	open: true,
 	minutesAway: 4,
+	facts: { rooms: "yes", cards: "no", price: 1, restroom: "unknown" },
 	ratings: { "Women's clothes": r(3, 1, 0), Coats: r(2, 1, 0), "Baby clothes": r(1, 0, 0) },
 };
 
@@ -74,6 +86,7 @@ export const secondLook: SampleStore = {
 	name: "Second Look Goods",
 	open: false,
 	minutesAway: 11,
+	facts: { rooms: "unknown", cards: "yes", price: 3, restroom: "yes" },
 	ratings: {
 		Books: r(5, 1, 0),
 		"Movies and music": r(4, 1, 0),
