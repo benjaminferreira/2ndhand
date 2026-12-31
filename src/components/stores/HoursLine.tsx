@@ -17,5 +17,5 @@ import { BROWSER_ONLY_REASON, type StoreHoursProps } from "./storeHours";
 export default function HoursLine({ hours, timeZone }: StoreHoursProps) {
 	use(browser(BROWSER_ONLY_REASON));
 	const status = getOpenStatus(hours, timeZone, useNow());
-	return <p className="font-semibold">{describeTimeLeft(status)}</p>;
+	return <p className="text-sm font-bold">{describeTimeLeft(status)}</p>;
 }
