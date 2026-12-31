@@ -26,7 +26,7 @@ test("the home page uses the app fonts and draws the wave divider", async ({ pag
 
 	const heading = page.getByRole("heading", { level: 1, name: "My stores" });
 	await expect(heading).toHaveCSS("font-family", /Fredoka/);
-	await expect(page.getByText("No stores yet.")).toHaveCSS("font-family", /Figtree/);
+	await expect(page.getByText("No filters. Showing closest stores first.")).toHaveCSS("font-family", /Figtree/);
 
 	const wave = page.locator(".wave");
 	await expect(wave).toHaveAttribute("aria-hidden", "true");
