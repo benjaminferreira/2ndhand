@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { describeStatus, formatClock, formatDuration } from "./format";
+import { describeStatus, describeTimeLeft, formatClock, formatDuration } from "./format";
 import { CHICAGO, giveBackBarnHours, hangerRowHours } from "./hours.fixtures";
 import { getOpenStatus } from "./hours";
 
@@ -28,5 +28,23 @@ describe("describeStatus", () => {
 		expect(describeStatus(getOpenStatus(giveBackBarnHours, CHICAGO, SUNDAY_2_15_PM))).toBe("Until 4 PM");
 		expect(describeStatus(getOpenStatus(hangerRowHours, CHICAGO, SUNDAY_2_15_PM))).toBe("Opens Monday 10 AM");
 		expect(describeStatus({ state: "unknown" })).toBe("Hours unknown");
+	});
+});
+
+describe("describeTimeLeft", () => {
+	test("says the time left while open, as a sentence", () => {
+		// The Give Back Barn is open 12 PM to 4 PM on Sundays, so 2:15 PM leaves 1 hr 45 min
+		expect(describeTimeLeft(getOpenStatus(giveBackBarnHours, CHICAGO, SUNDAY_2_15_PM))).toBe(
+			"Closes in 1 hr 45 min.",
+		);
+	});
+
+	test("says the next opening while closed", () => {
+		// Hanger Row is closed on Sundays and opens Monday at 10 AM
+		expect(describeTimeLeft(getOpenStatus(hangerRowHours, CHICAGO, SUNDAY_2_15_PM))).toBe("Opens Monday 10 AM.");
+	});
+
+	test("says the hours aren't known when nobody entered them", () => {
+		expect(describeTimeLeft(getOpenStatus(null, CHICAGO, SUNDAY_2_15_PM))).toBe("Hours not known yet.");
 	});
 });
