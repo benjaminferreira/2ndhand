@@ -1,6 +1,6 @@
 "use client";
 
-import { SparkleIcon } from "@phosphor-icons/react";
+import { ClockIcon } from "@phosphor-icons/react";
 import { use } from "react";
 import { browser } from "react-dom";
 import useNow from "@/hooks/useNow";
@@ -21,7 +21,7 @@ export default function OpenBadge({ hours, timeZone }: StoreHoursProps) {
 	if (status.state !== "open") return null;
 	return (
 		<span className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-open px-3 font-head text-[0.85rem] font-semibold whitespace-nowrap">
-			<SparkleIcon size={15} weight="bold" aria-hidden="true" />
+			<ClockIcon size={15} weight="bold" aria-hidden="true" />
 			{describeStatus(status)}
 		</span>
 	);
