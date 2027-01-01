@@ -33,3 +33,15 @@ export const CATEGORIES = [
 
 export type Category = (typeof CATEGORIES)[number];
 export type CategoryName = Category["name"];
+
+/**
+ * A category's entry, by name. Every CategoryName has one, so a miss is a bug.
+ *
+ * @example
+ * 	categoryOf("Toys").department; // "kids"
+ */
+export function categoryOf(name: CategoryName): Category {
+	const category = CATEGORIES.find((c) => c.name === name);
+	if (!category) throw new Error(`Unknown category: ${name}`);
+	return category;
+}

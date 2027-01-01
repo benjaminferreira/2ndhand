@@ -25,12 +25,20 @@
 	--color-dept-books: oklch(0.62 0.16 295);
 	--color-dept-furniture: oklch(0.74 0.12 190);
 
+	/* Light washes of the department colors, for category pins that aren't picked */
+	--color-dept-clothes-tint: color-mix(in oklab, var(--color-dept-clothes) 30%, var(--color-surface));
+	--color-dept-kids-tint: color-mix(in oklab, var(--color-dept-kids) 30%, var(--color-surface));
+	--color-dept-home-tint: color-mix(in oklab, var(--color-dept-home) 30%, var(--color-surface));
+	--color-dept-books-tint: color-mix(in oklab, var(--color-dept-books) 30%, var(--color-surface));
+	--color-dept-furniture-tint: color-mix(in oklab, var(--color-dept-furniture) 30%, var(--color-surface));
+
 	--radius-card: 26px;
 	--radius-small: 20px;
 
 	--border-strong: 3px;
 	--border-control: 2px;
 	--border-hair: 1.5px;
+	--border-pin: 2.5px;
 	--lip: 4px;
 
 	/* A tight lift under the department dots, so they read as stickers */
@@ -81,12 +89,13 @@
 
 /* A thick button with an ink lip under it. Pressing it sinks it onto the lip, the app's only motion */
 @utility lip {
-	border: var(--border-strong) solid var(--color-ink);
+	border: var(--lip-border, var(--border-strong)) solid var(--color-ink);
 	box-shadow: 0 var(--lip) 0 0 var(--color-ink);
 	margin-bottom: var(--lip);
 	transition:
 		transform 0.1s var(--ease-press),
-		box-shadow 0.1s var(--ease-press);
+		box-shadow 0.1s var(--ease-press),
+		background-color 0.1s var(--ease-press);
 	&:active {
 		transform: translateY(calc(var(--lip) - 1px));
 		box-shadow: 0 1px 0 0 var(--color-ink);
@@ -94,4 +103,10 @@
 	@media (prefers-reduced-motion: reduce) {
 		transition: none;
 	}
+}
+
+/* A lip button held down, like a picked category pin */
+@utility lip-down {
+	transform: translateY(calc(var(--lip) - 1px));
+	box-shadow: 0 1px 0 0 var(--color-ink);
 }
