@@ -16,7 +16,7 @@ test("the home page is My stores, listing the sample stores closest first", asyn
 	render(<HomePage />);
 	expect(screen.getByRole("heading", { level: 1, name: "My stores" })).toBeInTheDocument();
 	expect(await screen.findAllByText(/^Until /)).toHaveLength(3);
-	expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
+	expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
 		"Blessings Abound",
 		"Ditto Overland Park",
 		"Savers",

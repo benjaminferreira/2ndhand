@@ -34,9 +34,9 @@ export default function StoreCard({ store, picked }: StoreCardProps) {
 			<div className="grid min-w-0 flex-1 gap-2">
 				<div className="flex items-start justify-between gap-2">
 					<div>
-						<h2 id={`store-${store.id}`} className="text-base leading-tight">
+						<h3 id={`store-${store.id}`} className="text-base leading-tight">
 							{store.name}
-						</h2>
+						</h3>
 						<p className="text-sm font-semibold text-ink-soft">{store.minutesAway} min away</p>
 					</div>
 					<Suspense fallback={null}>

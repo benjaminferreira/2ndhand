@@ -28,7 +28,7 @@ const sample = (id: string): Store => {
 	return store;
 };
 
-const storeNames = () => screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+const storeNames = () => screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
 
 async function renderList(picked: Parameters<typeof MyStoresList>[0]["picked"]) {
 	render(
@@ -36,7 +36,7 @@ async function renderList(picked: Parameters<typeof MyStoresList>[0]["picked"]) 
 			<MyStoresList stores={SAMPLE_STORES} picked={picked} />
 		</Suspense>,
 	);
-	await screen.findAllByRole("heading", { level: 2 });
+	await screen.findAllByRole("heading", { level: 3 });
 }
 
 describe("MyStoresList", () => {
@@ -68,7 +68,7 @@ describe("MyStoresList", () => {
 				<MyStoresList stores={[noHours, sample("savers-overland-park")]} picked={[]} />
 			</Suspense>,
 		);
-		await screen.findAllByRole("heading", { level: 2 });
+		await screen.findAllByRole("heading", { level: 3 });
 		expect(storeNames()).toEqual(["Savers", "Corner Closet"]);
 	});
 
@@ -95,7 +95,7 @@ describe("StoreCard", () => {
 		at(WEDNESDAY_4_30_PM);
 		const savers = sample("savers-overland-park");
 		render(<StoreCard store={savers} picked={[]} />);
-		expect(screen.getByRole("heading", { level: 2, name: "Savers" })).toBeInTheDocument();
+		expect(screen.getByRole("heading", { level: 3, name: "Savers" })).toBeInTheDocument();
 		expect(screen.getByText("15 min away")).toBeInTheDocument();
 		expect(await screen.findByText("Until 8 PM")).toBeInTheDocument();
 		expect(screen.getByText("Closes in 3 hr 30 min.")).toBeInTheDocument();
